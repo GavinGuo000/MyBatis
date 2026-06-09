@@ -13,27 +13,27 @@
 
     <!-- 根据 ID 查询 -->
     <select id="selectById" resultType="com.minimybatis.demo.User" parameterType="int">
-        SELECT id, name, age FROM user WHERE id = #{id}
+        SELECT id, name, age FROM users WHERE id = #{id}
     </select>
 
     <!-- 查询所有 -->
     <select id="selectAll" resultType="com.minimybatis.demo.User">
-        SELECT id, name, age FROM user
+        SELECT id, name, age FROM users
     </select>
 
     <!-- 插入用户 -->
     <insert id="insertUser" parameterType="com.minimybatis.demo.User">
-        INSERT INTO user (id, name, age) VALUES (#{id}, #{name}, #{age})
+        INSERT INTO users (id, name, age) VALUES (#{id}, #{name}, #{age})
     </insert>
 
     <!-- 更新用户 -->
     <update id="updateUser" parameterType="com.minimybatis.demo.User">
-        UPDATE user SET name = #{name}, age = #{age} WHERE id = #{id}
+        UPDATE users SET name = #{name}, age = #{age} WHERE id = #{id}
     </update>
 
     <!-- 删除用户 -->
     <delete id="deleteUser" parameterType="int">
-        DELETE FROM user WHERE id = #{id}
+        DELETE FROM users WHERE id = #{id}
     </delete>
 
 </mapper>

@@ -55,11 +55,11 @@ public class MiniMyBatisTest {
     private void initTestData(Configuration configuration) throws Exception {
         Connection conn = configuration.getDataSource().getConnection();
         Statement stmt = conn.createStatement();
-        stmt.execute("CREATE TABLE IF NOT EXISTS user (id INT PRIMARY KEY, name VARCHAR(100), age INT)");
-        stmt.execute("DELETE FROM user");  // 清空
-        stmt.execute("INSERT INTO user VALUES (1, '张三', 25)");
-        stmt.execute("INSERT INTO user VALUES (2, '李四', 30)");
-        stmt.execute("INSERT INTO user VALUES (3, '王五', 28)");
+        stmt.execute("CREATE TABLE IF NOT EXISTS users (id INT PRIMARY KEY, name VARCHAR(100), age INT)");
+        stmt.execute("DELETE FROM users");  // 清空
+        stmt.execute("INSERT INTO users VALUES (1, '张三', 25)");
+        stmt.execute("INSERT INTO users VALUES (2, '李四', 30)");
+        stmt.execute("INSERT INTO users VALUES (3, '王五', 28)");
         stmt.close();
         conn.close();
         System.out.println("\n========== 测试数据已初始化 ==========\n");

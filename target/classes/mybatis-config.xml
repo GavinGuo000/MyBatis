@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    MyBatis 主配置文件
+
+    【MyBatis 原理 - 配置解析】
+    这是 MyBatis 的入口配置，定义了：
+    1. 数据源连接信息
+    2. 需要加载的 Mapper XML 文件列表
+
+    启动流程：
+    1. 读取此文件
+    2. XMLConfigBuilder 解析配置
+    3. 创建 Configuration 对象
+    4. 加载所有 Mapper XML
+    5. 创建 SqlSessionFactory
+-->
+<configuration>
+
+    <!-- 数据源配置 -->
+    <dataSource>
+        <property name="driver" value="org.h2.Driver"/>
+        <property name="url" value="jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1"/>
+        <property name="username" value="sa"/>
+        <property name="password" value=""/>
+    </dataSource>
+
+    <!-- Mapper 文件列表 -->
+    <mappers>
+        <mapper resource="mapper/UserMapper.xml"/>
+    </mappers>
+
+</configuration>

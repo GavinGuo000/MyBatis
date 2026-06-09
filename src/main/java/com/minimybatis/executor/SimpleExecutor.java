@@ -203,8 +203,11 @@ public class SimpleExecutor implements Executor {
                 String columnName = metaData.getColumnLabel(i);
                 Object columnValue = rs.getObject(i);
 
+                // H2 等数据库返回全大写列名（如 "ID"），需转为小写再匹配 Java 字段
+                String normalizedColumnName = columnName.toLowerCase();
+
                 // 将下划线命名转为驼峰命名：user_name -> userName
-                String fieldName = underlineToCamel(columnName);
+                String fieldName = underlineToCamel(normalizedColumnName);
 
                 Field field = getFieldFromClass(resultType, fieldName);
                 if (field != null) {

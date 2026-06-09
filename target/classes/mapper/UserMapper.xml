@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    UserMapper 映射文件
+
+    【MyBatis 原理 - SQL 映射】
+    namespace 必须与 Mapper 接口的全限定名一致。
+    每个 <select|insert|update|delete> 标签对应一个 MappedStatement。
+
+    #{param} 是参数占位符，会被替换为 JDBC 的 ? 预处理参数。
+    如果参数是对象，#{name} 会取对象的 name 字段值。
+-->
+<mapper namespace="com.minimybatis.demo.UserMapper">
+
+    <!-- 根据 ID 查询 -->
+    <select id="selectById" resultType="com.minimybatis.demo.User" parameterType="int">
+        SELECT id, name, age FROM users WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有 -->
+    <select id="selectAll" resultType="com.minimybatis.demo.User">
+        SELECT id, name, age FROM users
+    </select>
+
+    <!-- 插入用户 -->
+    <insert id="insertUser" parameterType="com.minimybatis.demo.User">
+        INSERT INTO users (id, name, age) VALUES (#{id}, #{name}, #{age})
+    </insert>
+
+    <!-- 更新用户 -->
+    <update id="updateUser" parameterType="com.minimybatis.demo.User">
+        UPDATE users SET name = #{name}, age = #{age} WHERE id = #{id}
+    </update>
+
+    <!-- 删除用户 -->
+    <delete id="deleteUser" parameterType="int">
+        DELETE FROM users WHERE id = #{id}
+    </delete>
+
+</mapper>
